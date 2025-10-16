@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wake-on-LAN & Remote Shutdown Guide</title>
+    <style>
+        @media print {
+            body { margin: 0; padding: 20px; }
+            .no-print { display: none; }
+            .page-break { page-break-before: always; }
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #f5f5f5;
+        }
+        
+        .document {
+            background: white;
+            padding: 60px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 4px solid #0066cc;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            color: #0066cc;
+            font-size: 2.5em;
+            margin: 0 0 10px 0;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin: 0;
+        }
+        
+        h2 {
+            color: #0066cc;
+            font-size: 1.8em;
+            margin-top: 40px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #0066cc;
+        }
+        
+        h3 {
+            color: #0066cc;
+            font-size: 1.4em;
+            margin-top: 30px;
+        }
+        
+        h4 {
+            color: #333;
+            font-size: 1.1em;
+            margin-top: 20px;
+        }
+        
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #0066cc;
+            padding: 15px 20px;
+            margin: 20px 0;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ff9800;
+            padding: 15px 20px;
+            margin: 20px 0;
+        }
+        
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px 20px;
+            margin: 20px 0;
+        }
+        
+        .error-box {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px 20px;
+            margin: 20px 0;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+        
+        pre code {
+            background: none;
+            color: #f8f8f2;
+            padding: 0;
+        }
+        
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin: 10px 0;
+        }
+        
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .checklist li:before {
+            content: "✅ ";
+            margin-right: 8px;
+        }
+        
+        .steps {
+            counter-reset: step-counter;
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .steps li {
+            counter-increment: step-counter;
+            margin: 15px 0;
+            padding-left: 40px;
+            position: relative;
+        }
+        
+        .steps li:before {
+            content: counter(step-counter);
+            background: #0066cc;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: inline-block;
+            text-align: center;
+            line-height: 25px;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .button-container {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        button {
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0 10px;
+        }
+        
+        button:hover {
+            background: #0052a3;
+        }
+        
+        .toc {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 30px 0;
+        }
+        
+        .toc h3 {
+            margin-top: 0;
+            color: #0066cc;
+        }
+        
+        .toc ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+        
+        .toc a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+        
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background: #0066cc;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="document">
+        <div class="header">
+            <h1>🖥️ Wake-on-LAN & Remote Shutdown Guide</h1>
+            <p class="subtitle">Complete Step-by-Step Documentation for Remote PC Control</p>
+        </div>
+
+        <div class="button-container no-print">
+            <button onclick="window.print()">🖨️ Print Document</button>
+            <button onclick="downloadAsText()">💾 Download as Text</button>
+        </div>
+
+        <div class="toc">
+            <h3>📑 Table of Contents</h3>
+            <ul>
+                <li><a href="#overview">What You'll Need</a></li>
+                <li><a href="#part1">Part 1: Initial Setup (One-Time Configuration)</a>
+                    <ul>
+                        <li><a href="#bios">Step 1: Enable Wake-on-LAN in BIOS</a></li>
+                        <li><a href="#windows">Step 2: Configure Windows Network Settings</a></li>
+                    </ul>
+                </li>
+                <li><a href="#part2">Part 2: Configure Master Computer (Control PC)</a></li>
+                <li><a href="#part3">Part 3: Turning OFF Your Computer Remotely</a></li>
+                <li><a href="#troubleshooting">Common Problems & Solutions</a></li>
+                <li><a href="#testing">Testing Your Setup</a></li>
+            </ul>
+        </div>
+
+        <section id="overview">
+            <h2>📋 What You'll Need</h2>
+            <ul>
+                <li><strong>Target PC</strong>: The computer you want to control (called "Slave PC" in this guide)</li>
+                <li><strong>Control PC</strong>: The computer you'll use to send commands (your main PC)</li>
+                <li>Both computers must be on the same network (same WiFi/router)</li>
+            </ul>
+        </section>
+
+        <div class="page-break"></div>
+
+        <section id="part1">
+            <h2>Part 1: Initial Setup (One-Time Configuration)</h2>
+
+            <div id="bios">
+                <h3>Step 1: Enable Wake-on-LAN in BIOS</h3>
+                
+                <div class="info-box">
+                    <strong>What is BIOS?</strong> BIOS is the basic software that runs when you first turn on your computer, before Windows starts.
+                </div>
+
+                <h4>How to access BIOS:</h4>
+                <ol class="steps">
+                    <li><strong>Turn OFF</strong> your Slave PC completely</li>
+                    <li><strong>Turn it ON</strong> and immediately start pressing one of these keys repeatedly:
+                        <table>
+                            <tr>
+                                <th>Brand</th>
+                                <th>Key to Press</th>
+                            </tr>
+                            <tr>
+                                <td>Dell / HP</td>
+                                <td><code>F2</code> or <code>F10</code></td>
+                            </tr>
+                            <tr>
+                                <td>Lenovo</td>
+                                <td><code>F1</code> or <code>F2</code></td>
+                            </tr>
+                            <tr>
+                                <td>ASUS</td>
+                                <td><code>Delete</code> or <code>F2</code></td>
+                            </tr>
+                            <tr>
+                                <td>MSI</td>
+                                <td><code>Delete</code></td>
+                            </tr>
+                        </table>
+                        <em>Press the key multiple times until you see a blue/black screen with settings</em>
+                    </li>
+                    <li><strong>Find and configure APM Configuration settings:</strong>
+                        <ul>
+                            <li>Look for <strong>APM Configuration</strong> menu (usually under Advanced or Power Management)</li>
+                            <li>Find <strong>"Power On by PCI"</strong> or <strong>"Power On by PCI-E"</strong></li>
+                            <li>Set it to: <strong>Enabled</strong></li>
+                        </ul>
+                    </li>
+                    <li><strong>Disable Max Power Saving:</strong>
+                        <ul>
+                            <li>Look for <strong>"Max Power Saving"</strong> option</li>
+                            <li>Set it to: <strong>Disabled</strong></li>
+                        </ul>
+                    </li>
+                    <li><strong>Save and Exit:</strong>
+                        <ul>
+                            <li>Press <code>F10</code></li>
+                            <li>Select <strong>"Yes"</strong> to save changes</li>
+                            <li>Your PC will restart normally</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="page-break"></div>
+
+            <div id="windows">
+                <h3>Step 2: Configure Windows Network Settings</h3>
+                <p><strong>On the Slave PC (the one you want to control):</strong></p>
+
+                <h4>A. Enable Wake-on-LAN in Network Adapter</h4>
+                <ol class="steps">
+                    <li>Press <code>Windows Key + X</code> and select <strong>Device Manager</strong></li>
+                    <li>Expand <strong>Network adapters</strong> (click the arrow)</li>
+                    <li><strong>Right-click</strong> your network adapter (usually says "Ethernet" or "Realtek" or "Intel")</li>
+                    <li>Click <strong>Properties</strong></li>
+                    <li>Go to the <strong>Power Management</strong> tab</li>
+                    <li><strong>Check ALL these boxes:</strong>
+                        <ul class="checklist">
+                            <li>Allow this device to wake the computer</li>
+                            <li>Only allow a magic packet to wake the computer</li>
+                        </ul>
+                    </li>
+                    <li>Go to the <strong>Advanced</strong> tab</li>
+                    <li>Look for these settings and configure them:
+                        <ul>
+                            <li><strong>Wake on LAN</strong>: Set to <strong>Enabled</strong></li>
+                            <li><strong>Power Saving Mode</strong>: Set to <strong>Disabled</strong></li>
+                            <li><strong>Energy-Efficient Ethernet</strong>: Set to <strong>Enabled</strong></li>
+                        </ul>
+                    </li>
+                    <li>Click <strong>OK</strong> to save</li>
+                </ol>
+
+                <h4>B. Disable Fast Startup (Important!)</h4>
+                <ol class="steps">
+                    <li>Open <strong>Control Panel</strong>
+                        <ul>
+                            <li>Press <code>Windows Key</code>, type "Control Panel", press Enter</li>
+                        </ul>
+                    </li>
+                    <li>Go to: <strong>Hardware and Sound</strong> → <strong>Power Options</strong></li>
+                    <li>Click <strong>"Choose what the power buttons do"</strong> (on the left side)</li>
+                    <li>Click <strong>"Change settings that are currently unavailable"</strong> (at the top)</li>
+                    <li><strong>Uncheck</strong> the box: ❌ Turn on fast startup (recommended)</li>
+                    <li>Click <strong>Save changes</strong></li>
+                </ol>
+
+                <h4>C. Enable Network Discovery</h4>
+                <ol class="steps">
+                    <li>Press <code>Windows Key</code>, type "Advanced sharing settings"</li>
+                    <li>Click <strong>"Manage advanced sharing settings"</strong></li>
+                    <li>Under <strong>Private networks</strong>, make sure these are turned ON:
+                        <ul class="checklist">
+                            <li>Network discovery</li>
+                            <li>File and printer sharing</li>
+                        </ul>
+                    </li>
+                    <li>Expand <strong>All Networks</strong> section (at the bottom)</li>
+                    <li>Turn OFF <strong>Password protected sharing</strong> (optional, for easier access)</li>
+                    <li>Click <strong>Save changes</strong></li>
+                </ol>
+
+                <h4>D. Configure Power Settings</h4>
+                <ol class="steps">
+                    <li>Still in <strong>Power Options</strong>, click <strong>"Change plan settings"</strong> for your active power plan</li>
+                    <li>Click <strong>"Change advanced power settings"</strong></li>
+                    <li>Expand these settings and configure:
+                        <ul>
+                            <li><strong>Sleep</strong> → <strong>Allow wake timers</strong>: <strong>Enable</strong></li>
+                            <li><strong>PCI Express</strong> → <strong>Link State Power Management</strong>: <strong>Off</strong></li>
+                        </ul>
+                    </li>
+                    <li>Click <strong>Apply</strong>, then <strong>OK</strong></li>
+                </ol>
+
+                <h4>E. Find Your Computer's MAC Address</h4>
+                <div class="info-box">
+                    <strong>What is a MAC Address?</strong> It's a unique identifier for your network card (like a serial number).
+                </div>
+                <ol class="steps">
+                    <li>Press <code>Windows Key + R</code></li>
+                    <li>Type <code>cmd</code> and press Enter</li>
+                    <li>Type this command and press Enter:
+                        <pre><code>ipconfig /all</code></pre>
+                    </li>
+                    <li>Find your network adapter (Ethernet or WiFi you're using)</li>
+                    <li>Look for <strong>"Physical Address"</strong> - it looks like: <code>E8-9C-25-6D-FF-8E</code></li>
+                    <li><strong>Write this down</strong> - you'll need it later!</li>
+                </ol>
+            </div>
+        </section>
+
+        <div class="page-break"></div>
+
+        <section id="part2">
+            <h2>Part 2: Configure Master Computer (Control PC)</h2>
+            <p><strong>On your Master/Control PC (the computer you'll use to send commands):</strong></p>
+
+            <h3>Configure Windows Firewall for Wake-on-LAN</h3>
+            <div class="info-box">
+                <strong>Why do this?</strong> These firewall settings ensure that Wake-on-LAN packets can be sent from your Master computer without being blocked.
+            </div>
+
+            <h4>A. Disable Windows Firewall (Optional - Quick Method)</h4>
+            <div class="warning-box">
+                <strong>Note:</strong> This method disables all firewall protection. Only use if you're on a trusted network.
+            </div>
+            <ol class="steps">
+                <li>Press <code>Windows Key + R</code></li>
+                <li>Type <code>cmd</code> and press Enter</li>
+                <li>Type this command and press Enter:
+                    <pre><code>netsh advfirewall set allprofiles state off</code></pre>
+                </li>
+                <li>The firewall will be disabled for all network profiles (Domain, Private, Public)</li>
+            </ol>
+
+            <h4>B. Add Firewall Rule for Wake-on-LAN (Recommended Method)</h4>
+            <div class="success-box">
+                <strong>Recommended:</strong> This method keeps your firewall enabled while allowing Wake-on-LAN packets.
+            </div>
+            <ol class="steps">
+                <li>Press <code>Windows Key + X</code> and select <strong>Windows PowerShell (Admin)</strong> or <strong>Command Prompt (Admin)</strong></li>
+                <li>Type this command and press Enter:
+                    <pre><code>netsh advfirewall firewall add rule name="Allow WOL" dir=out action=allow protocol=UDP localport=9</code></pre>
+                </li>
+                <li>You should see: <strong>"Ok."</strong> if the rule was added successfully</li>
+            </ol>
+
+            <div class="info-box">
+                <strong>What this command does:</strong>
+                <ul>
+                    <li><code>name="Allow WOL"</code> - Names the firewall rule</li>
+                    <li><code>dir=out</code> - Applies to outgoing traffic</li>
+                    <li><code>action=allow</code> - Allows the traffic through</li>
+                    <li><code>protocol=UDP</code> - Specifies UDP protocol (used by Wake-on-LAN)</li>
+                    <li><code>localport=9</code> - Port 9 is the standard Wake-on-LAN port</li>
+                </ul>
+            </div>
+
+            <h4>C. Verify the Firewall Rule (Optional)</h4>
+            <ol class="steps">
+                <li>Press <code>Windows Key</code>, type "Windows Firewall"</li>
+                <li>Click <strong>"Windows Defender Firewall with Advanced Security"</strong></li>
+                <li>Click <strong>Outbound Rules</strong> on the left</li>
+                <li>Look for <strong>"Allow WOL"</strong> in the list</li>
+                <li>It should show:
+                    <ul>
+                        <li>Enabled: <strong>Yes</strong></li>
+                        <li>Action: <strong>Allow</strong></li>
+                        <li>Protocol: <strong>UDP</strong></li>
+                        <li>Local Port: <strong>9</strong></li>
+                    </ul>
+                </li>
+            </ol>
+        </section>
+
+        <div class="page-break"></div>
+
+        <section id="part3">
+            <h2>Part 3: Turning OFF Your Computer Remotely</h2>
+
+            <h3>Step 1: Enable Remote Access on Slave PC</h3>
+            <p><strong>On the Slave PC (IMPORTANT - Must run as Administrator):</strong></p>
+
+            <div class="warning-box">
+                <strong>Important:</strong> These commands must be run with Administrator privileges. They enable remote access and WMI firewall rules.
+            </div>
+
+            <h4>Run These Commands as Administrator</h4>
+            <ol class="steps">
+                <li><strong>Open Command Prompt as Administrator:</strong>
+                    <ul>
+                        <li>Press <code>Windows Key</code></li>
+                        <li>Type <code>cmd</code></li>
+                        <li><strong>Right-click</strong> on "Command Prompt"</li>
+                        <li>Select <strong>"Run as administrator"</strong></li>
+                        <li>Click <strong>Yes</strong> when prompted</li>
+                    </ul>
+                </li>
+                <li><strong>Enable Local Account Token Filter Policy:</strong>
+                    <pre><code>reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" /v LocalAccountTokenFilterPolicy /t REG_DWORD /d 1 /f</code></pre>
+                    <div class="info-box">
+                        <strong>What this does:</strong> This registry setting allows local accounts to perform remote administrative tasks. Without this, remote shutdown commands would fail with "Access Denied" errors.
+                    </div>
+                </li>
+                <li><strong>Enable WMI Firewall Rules:</strong>
+                    <pre><code>netsh advfirewall firewall set rule group="Windows Management Instrumentation (WMI)" new enable=Yes</code></pre>
+                    <div class="info-box">
+                        <strong>What this does:</strong> This enables all Windows Management Instrumentation (WMI) firewall rules, which are required for remote shutdown commands to work properly.
+                    </div>
+                </li>
+                <li>You should see success messages for both commands</li>
+                <li><strong>Restart the Slave PC</strong> to apply the changes (optional but recommended)</li>
+            </ol>
+
+            <h3>Step 2: Download PsShutdown Tool</h3>
+            <ol class="steps">
+                <li>Go to: <code>https://download.sysinternals.com/files/PSTools.zip</code></li>
+                <li><strong>Download</strong> the ZIP file</li>
+                <li><strong>Extract</strong> the ZIP file:
+                    <ul>
+                        <li>Right-click the downloaded ZIP</li>
+                        <li>Select "Extract All"</li>
+                        <li>Choose a location (like <code>C:\PSTools\</code>)</li>
+                        <li>Click Extract</li>
+                    </ul>
+                </li>
+                <li>Find the file called <strong><code>psshutdown.exe</code></strong> in the extracted folder</li>
+            </ol>
+
+            <h3>Step 3: Enable Remote Shutdown on Slave PC</h3>
+            <p><strong>On the Slave PC:</strong></p>
+
+            <h4>A. Enable Remote Registry Service</h4>
+            <ol class="steps">
+                <li>Press <code>Windows Key + R</code></li>
+                <li>Type <code>services.msc</code> and press Enter</li>
+                <li>Scroll down and find <strong>"Remote Registry"</strong></li>
+                <li><strong>Right-click</strong> it and select <strong>Properties</strong></li>
+                <li>Change "Startup type" to: <strong>Automatic</strong></li>
+                <li>Click <strong>Start</strong> (if not already started)</li>
+                <li>Click <strong>Apply</strong>, then <strong>OK</strong></li>
+            </ol>
+
+            <h4>B. Configure Windows Firewall</h4>
+            <ol class="steps">
+                <li>Press <code>Windows Key</code>, type "Windows Firewall"</li>
+                <li>Click <strong>"Windows Defender Firewall with Advanced Security"</strong></li>
+                <li>Click <strong>Inbound Rules</strong> on the left</li>
+                <li>Click <strong>New Rule</strong> on the right</li>
+                <li>Follow these steps:
+                    <ul>
+                        <li>Rule Type: <strong>Predefined</strong> → Select <strong>"Windows Management Instrumentation (WMI)"</strong> → Next</li>
+                        <li>Check <strong>ALL boxes</strong> → Next</li>
+                        <li>Select <strong>"Allow the connection"</strong> → Finish</li>
+                    </ul>
+                </li>
+                <li>Create another rule:
+                    <ul>
+                        <li>Click <strong>New Rule</strong> again</li>
+                        <li>Rule Type: <strong>Predefined</strong> → Select <strong>"File and Printer Sharing"</strong> → Next</li>
+                        <li>Check <strong>ALL boxes</strong> → Next</li>
+                        <li>Select <strong>"Allow the connection"</strong> → Finish</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h3>Step 4: Find Your Slave PC's Username and IP</h3>
+            <p><strong>On Slave PC:</strong></p>
+
+            <h4>Find Username:</h4>
+            <ol class="steps">
+                <li>Press <code>Windows Key + R</code></li>
+                <li>Type <code>cmd</code> and press Enter</li>
+                <li>Type: <code>whoami</code></li>
+                <li>Press Enter</li>
+                <li>You'll see something like: <code>DESKTOP-ABC123\JohnDoe</code></li>
+                <li>The username is the part after the backslash: <code>JohnDoe</code></li>
+            </ol>
+
+            <h4>Find IP Address:</h4>
+            <ol class="steps">
+                <li>In the same command window, type: <code>ipconfig</code></li>
+                <li>Look for <strong>"IPv4 Address"</strong> under your network adapter</li>
+                <li>It looks like: <code>192.168.1.155</code></li>
+                <li>Write this down!</li>
+            </ol>
+
+            <h3>Step 5: Run the Shutdown Script</h3>
+            <p><strong>On Control PC:</strong></p>
+
+            <ol class="steps">
+                <li><strong>Right-click</strong> on <code>ShutdownPC.ps1</code></li>
+                <li>Select <strong>"Run with PowerShell"</strong></li>
+                <li>The Slave PC should shut down within 5-10 seconds!</li>
+            </ol>
+        </section>
+
+        <div class="page-break"></div>
+
+        <section>
+            <h2>🎯 Quick Reference</h2>
+            
+            <div class="success-box">
+                <h4>To Turn ON Slave PC:</h4>
+                <ol>
+                    <li>Run <code>WakePC.ps1</code></li>
+                    <li>Wait 10-30 seconds</li>
+                </ol>
+            </div>
+
+            <div class="error-box">
+                <h4>To Turn OFF Slave PC:</h4>
+                <ol>
+                    <li>Run <code>ShutdownPC.ps1</code></li>
+                    <li>Wait 5-10 seconds</li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="troubleshooting">
+            <h2>❓ Common Problems & Solutions</h2>
+
+            <h3>Problem: "Cannot be loaded because running scripts is disabled"</h3>
+            <div class="warning-box">
+                <strong>Solution:</strong>
+                <ol>
+                    <li>Right-click <strong>PowerShell</strong> icon</li>
+                    <li>Select <strong>"Run as Administrator"</strong></li>
+                    <li>Type this command: <code>Set-ExecutionPolicy RemoteSigned -Scope CurrentUser</code></li>
+                    <li>Press Enter, then type <code>Y</code> and press Enter</li>
+                    <li>Try running the script again</li>
+                </ol>
+            </div>
+
+            <h3>Problem: Wake-on-LAN doesn't work</h3>
+            <div class="warning-box">
+                <strong>Check these:</strong>
+                <ul class="checklist">
+                    <li>Slave PC is plugged into power (wall outlet)</li>
+                    <li>Network cable is connected (or WiFi enabled)</li>
+                    <li>BIOS Wake-on-LAN is enabled</li>
+                    <li>Fast Startup is disabled in Windows</li>
+                    <li>MAC address in script is correct</li>
+                    <li>Both PCs are on same network</li>
+                </ul>
+            </div>
+
+            <h3>Problem: Shutdown command fails with "Access Denied"</h3>
+            <div class="warning-box">
+                <strong>Check these:</strong>
+                <ul class="checklist">
+                    <li>Username and password are correct in script</li>
+                    <li>User account has administrator rights on Slave PC</li>
+                    <li>Remote Registry service is running on Slave PC</li>
+                    <li>Firewall rules are configured correctly</li>
+                    <li>File and Printer Sharing is enabled on Slave PC</li>
+                </ul>
+            </div>
+
+            <h3>Problem: "Network path not found"</h3>
+            <div class="warning-box">
+                <strong>Solution:</strong>
+                <p>Ping the Slave PC first:</p>
+                <ol>
+                    <li>Open Command Prompt</li>
+                    <li>Type: <code>ping 192.168.1.155</code> (use your Slave PC's IP)</li>
+                    <li>If it says "Request timed out", check network connection</li>
+                    <li>If it works, check firewall settings on Slave PC</li>
+                </ol>
+            </div>
+        </section>
+
+        <div class="page-break"></div>
+
+        <section>
+            <h2>🔒 Security Note</h2>
+            <div class="error-box">
+                <strong>Important:</strong> These scripts contain passwords in plain text. Keep these files secure and don't share them. For better security in professional environments, consider using Windows credential management or encrypted password storage.
+            </div>
+        </section>
+
+        <section>
+            <h2>📝 What Each Command Does</h2>
+
+            <h3>WakePC.ps1 Explanation:</h3>
+            <ul>
+                <li>Creates a special network packet called a "Magic Packet"</li>
+                <li>This packet contains your PC's MAC address repeated 16 times</li>
+                <li>Sends it to your entire network (broadcast)</li>
+                <li>Your Slave PC's network card recognizes its MAC address</li>
+                <li>Network card triggers the motherboard to turn on the PC</li>
+            </ul>
+
+            <h3>ShutdownPC.ps1 Command Parameters:</h3>
+            <table>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Meaning</th>
+                </tr>
+                <tr>
+                    <td><code>-u</code></td>
+                    <td>Username credential for remote access</td>
+                </tr>
+                <tr>
+                    <td><code>-p</code></td>
+                    <td>Password credential for remote access</td>
+                </tr>
+                <tr>
+                    <td><code>-k</code></td>
+                    <td>Shutdown (not restart)</td>
+                </tr>
+                <tr>
+                    <td><code>-f</code></td>
+                    <td>Force applications to close without asking</td>
+                </tr>
+                <tr>
+                    <td><code>-accepteula</code></td>
+                    <td>Accept license agreement automatically</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="testing">
+            <h2>✅ Testing Your Setup</h2>
+
+            <ol class="steps">
+                <li><strong>Test Wake-on-LAN:</strong>
+                    <ul>
+                        <li>Shutdown Slave PC normally</li>
+                        <li>Wait 30 seconds</li>
+                        <li>Run WakePC.ps1</li>
+                        <li>Slave PC should power on</li>
+                    </ul>
+                </li>
+                <li><strong>Test Remote Shutdown:</strong>
+                    <ul>
+                        <li>Make sure Slave PC is running</li>
+                        <li>Run ShutdownPC.ps1</li>
+                        <li>Slave PC should shutdown</li>
+                    </ul>
+                </li>
+                <li><strong>Test Full Cycle:</strong>
+                    <ul>
+                        <li>Shutdown → Wait → Wake → Wait → Shutdown</li>
+                        <li>If all works, you're done!</li>
+                    </ul>
+                </li>
+            </ol>
+        </section>
+
+        <div class="success-box" style="margin-top: 40px; text-align: center;">
+            <h2>🎉 You're Done!</h2>
+            <p>You can now control your computer remotely! Save these scripts somewhere safe and use them whenever needed.</p>
+        </div>
+
+        <div style="margin-top: 60px; padding-top: 20px; border-top: 2px solid #ddd; text-align: center; color: #666;">
+            <p>Document created: October 2025</p>
+            <p>Wake-on-LAN & Remote Shutdown Complete Guide</p>
+        </div>
+    </div>
+
+    <script>
+        function downloadAsText() {
+            const content = document.querySelector('.document').innerText;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Wake-on-LAN_Guide.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+[
+    {
+        "name": "manju",
+        "mac": "10-7C-61-46-BB-37",
+        "broadcast": "192.168.1.255",
+        "port": "9",
+        "target": "192.168.1.151",
+        "user": "deep-pc\\user",
+        "password": "cft360cft"
+    },
+    {
+        "name": "AKASH",
+        "mac": "10-7C-61-46-BC-1F",
+        "broadcast": "192.168.1.255",
+        "port": "9",
+        "target": "192.168.1.1",
+        "user": "DOSS\\user",
+        "password": "9999"
+    }
+]
