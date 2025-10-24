@@ -6,7 +6,8 @@
         "port": "9",
         "target": "192.168.1.151",
         "user": "deep-pc\\user",
-        "password": "cft360cft"
+        "password": "cft360cft",
+        "last_status": "Online"
     },
     {
         "name": "AKASH",
@@ -15,6 +16,7 @@
         "port": "9",
         "target": "192.168.1.1",
         "user": "DOSS\\user",
-        "password": "9999"
+        "password": "9999",
+        "last_status": "Offline"
     }
 ]
